@@ -1,0 +1,28 @@
+# Woodpecker-Pipeline fuer Node-Projekte (Vite/React, Lovable-Exporte o. ae.)
+# Lint ist nur ein Hinweis (gelb), Fehler im Build oder in Tests machen die Pipeline rot.
+when:
+  - event: [push, pull_request, manual]
+
+steps:
+  - name: install
+    image: node:22-bookworm-slim
+    commands:
+      - npm ci --no-audit --no-fund || npm ci --no-audit --no-fund --legacy-peer-deps || npm install --no-audit --no-fund --legacy-peer-deps
+
+  - name: lint
+    image: node:22-bookworm-slim
+    failure: ignore
+    commands:
+      - if npm run | grep -q '^  lint$'; then npm run lint; else echo 'kein lint-Skript'; fi
+
+  - name: test
+    image: node:22-bookworm-slim
+    commands:
+      - if npm run | grep -q '^  test$'; then npm test; else echo 'kein test-Skript'; fi
+
+  - name: build
+    image: node:22-bookworm-slim
+    environment:
+      NODE_OPTIONS: --max-old-space-size=2048
+    commands:
+      - npm run build
