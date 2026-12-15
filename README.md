@@ -1,73 +1,53 @@
-# Welcome to your Lovable project
+# WP-AI Connect – Produktseite
 
-## Project info
+Produktseite für WP-AI Connect, ein WordPress-Plugin, das KI-Funktionen zur Text- und Bildgenerierung ins WordPress-Backend bringt.
 
-**URL**: https://lovable.dev/projects/1822865a-4cf1-4fea-9fc8-eca4c72a8a6f
+## Funktionsumfang
 
-## How can I edit this code?
+Die Website ist eine Single-Page-Anwendung; alle Seiten teilen sich ein gemeinsames Layout mit Navigation und Fußbereich.
 
-There are several ways of editing your application.
+| Route | Inhalt |
+| --- | --- |
+| `/` | Startseite (`Home`) |
+| `/features` | Funktionsübersicht |
+| `/pricing` | Preise |
+| `/about` | Über das Projekt |
+| `/contact` | Kontakt |
+| `*` | Fehlerseite für unbekannte Adressen |
 
-**Use Lovable**
+Hinweise zum Stand:
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/1822865a-4cf1-4fea-9fc8-eca4c72a8a6f) and start prompting.
+- `src/pages/Index.tsx` ist die unveränderte Platzhalterseite der Vorlage und in keiner Route eingebunden
+- Das Vorschaubild für soziale Netzwerke in `index.html` verweist noch auf das Standardbild der Vorlage
 
-Changes made via Lovable will be committed automatically to this repo.
+## Technik
 
-**Use your preferred IDE**
+- Vite, React 18 und TypeScript
+- React Router für die Seitennavigation
+- Tailwind CSS mit shadcn/ui (Radix-UI-Komponenten), Icons aus lucide-react
+- Kein Backend: keine Datenbank, keine Edge Functions, keine Migrationen
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Lokale Entwicklung
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Voraussetzung ist Node.js mit npm.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install        # Abhängigkeiten installieren
+npm run dev        # Entwicklungsserver starten
+npm run build      # Produktions-Build erzeugen
+npm run build:dev  # Build im Entwicklungsmodus
+npm run lint       # ESLint ausführen
+npm run preview    # erzeugten Build lokal ansehen
 ```
 
-**Edit a file directly in GitHub**
+Umgebungsvariablen werden nicht benötigt.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Deployment
 
-**Use GitHub Codespaces**
+Im Repository ist kein Deployment definiert.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Vorhanden ist eine Woodpecker-Pipeline (`.woodpecker/ci.yml`), die bei Push, Pull Request und manuellem Start läuft. Sie installiert die Abhängigkeiten, führt Lint aus (Fehler dort brechen die Pipeline nicht ab), startet Tests, sofern ein Test-Skript existiert, und erzeugt den Build. Eine Auslieferung findet dabei nicht statt.
 
-## What technologies are used for this project?
+## Herkunft
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/1822865a-4cf1-4fea-9fc8-eca4c72a8a6f) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Das Projekt ist mit Lovable entstanden (Vorlage Vite/React/shadcn) und wurde als Repository exportiert.
